@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAMP-Grammarian — Write with confidence</title>
+
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap');
+
+:root {
+    --primary: #8295c7;
+    --purple: #a99acb;
+    --ink: #edf0f7;
+    --muted: #a5adbd;
+    --border: rgba(220,230,255,.12);
+    --glass: rgba(255,255,255,.055);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(79,103,151,.20), transparent 42%),
+        radial-gradient(ellipse at 90% 75%, rgba(112,91,143,.13), transparent 42%),
+        #101827;
+    min-height: 100vh;
+}
+
+.navbar {
+    min-height: 78px;
+    background: rgba(19,29,46,.68);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 7%;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -.6px;
+    color: #f1f3fa;
+}
+
+.logo span { color: #c0b5df; }
+
+.school-logo {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+    border-radius: 11px;
+    background: white;
+    padding: 3px;
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.nav-label {
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: .2px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 58px auto;
+    padding: 0 24px;
+}
+
+.hero {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tag {
+    display: inline-block;
+    background: rgba(137,157,202,.11);
+    border: 1px solid rgba(170,190,230,.18);
+    color: #c4cde1;
+    padding: 8px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(32px, 5vw, 45px);
+    font-weight: 600;
+    letter-spacing: -1.3px;
+    line-height: 1.2;
+    margin: 20px 0 12px;
+    color: #f0f1f7;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.workspace {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: 22px;
+    align-items: start;
+}
+
+.card {
+    background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025));
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    padding: 25px;
+    box-shadow:
+        0 18px 45px rgba(0,0,0,.17),
+        inset 0 1px 0 rgba(255,255,255,.055);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    transition: transform .25s ease, border-color .25s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(190,205,235,.22);
+}
+
+.card h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin: 0 0 8px;
+}
+
+.description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 20px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 260px;
+    resize: vertical;
+    border: 1px solid rgba(220,230,255,.13);
+    background: rgba(9,16,29,.48);
+    border-radius: 13px;
+    padding: 17px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.8;
+    outline: none;
+    color: #edf0f7;
+    transition: border-color .2s, background .2s;
+}
+
+textarea:focus {
+    border-color: rgba(151,172,220,.65);
+    background: rgba(9,16,29,.65);
+    box-shadow: 0 0 0 3px rgba(130,149,199,.09);
+}
+
+textarea::placeholder { color: #8490a7; }
+
+.primary-btn {
+    width: 100%;
+    border: 1px solid rgba(210,220,255,.18);
+    border-radius: 11px;
+    padding: 14px;
+    margin-top: 15px;
+    background: #7185b2;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.primary-btn:hover {
+    background: #8296c2;
+    transform: translateY(-1px);
+}
+
+.upload-card { margin-top: 20px; }
+
+.upload-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: rgba(137,157,202,.13);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+input[type=file] {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed rgba(180,195,225,.28);
+    border-radius: 11px;
+    background: rgba(9,16,29,.32);
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.feature:last-child { border-bottom: 0; }
+
+.feature-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: rgba(137,157,202,.12);
+    border: 1px solid var(--border);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+}
+
+.feature strong {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.feature small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.privacy {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 18px;
+}
+
+.message {
+    margin-top: 20px;
+    padding: 14px;
+    background: rgba(160,70,80,.12);
+    color: #e6b6bb;
+    border: 1px solid rgba(220,130,140,.2);
+    border-radius: 11px;
+}
+
+.results { margin-top: 25px; }
+
+.result {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    background: rgba(9,16,29,.38);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 18px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.error {
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+}
+
+.error p {
+    color: var(--muted);
+    margin-bottom: 0;
+}
+
+.download {
+    display: inline-block;
+    background: rgba(137,157,202,.13);
+    border: 1px solid rgba(170,190,230,.2);
+    color: #d1d9ed;
+    padding: 12px 17px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+.download:hover { background: rgba(137,157,202,.22); }
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 11px;
+    padding: 35px 15px;
+}
+
+@media(max-width: 750px) {
+    .workspace { grid-template-columns: 1fr; }
+    main { margin-top: 35px; }
+    .navbar { padding: 12px 5%; }
+    .card { padding: 20px; }
+    .logo { font-size: 17px; }
+    .school-logo { width: 40px; height: 40px; }
+    .nav-label { font-size: 10px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+
+
+/* SAMP-GRAMMARIAN — SPATIAL GLASS THEME */
+:root {
+    --glass: rgba(255,255,255,.58);
+    --glass-strong: rgba(255,255,255,.76);
+    --line: rgba(255,255,255,.75);
+    --ink: #172b45;
+    --muted: #718096;
+    --accent: #315f9e;
+    --shadow: 0 18px 55px rgba(35,65,105,.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 12% 15%, rgba(144,190,239,.55), transparent 38%),
+        radial-gradient(ellipse at 88% 18%, rgba(197,180,245,.43), transparent 35%),
+        radial-gradient(ellipse at 65% 90%, rgba(153,214,220,.4), transparent 38%),
+        linear-gradient(135deg,#eaf2fb,#f5f4fb 48%,#e9f3f7);
+    background-attachment: fixed;
+    font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+.navbar {
+    background: rgba(255,255,255,.48) !important;
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    margin: 18px auto;
+    width: min(94%, 1400px);
+    box-shadow: 0 8px 35px rgba(45,70,110,.09);
+}
+
+.school-logo {
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+main, .container, .app-container, .main-container {
+    position: relative;
+}
+
+.card, .panel, .feature, .upload-box, .editor-container,
+.result, .result-box, .tool-card, .content-card {
+    background: var(--glass) !important;
+    border: 1px solid var(--line) !important;
+    border-radius: 24px !important;
+    box-shadow: var(--shadow) !important;
+    backdrop-filter: blur(25px) saturate(155%);
+    -webkit-backdrop-filter: blur(25px) saturate(155%);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.card:hover, .panel:hover, .feature:hover, .tool-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 60px rgba(35,65,105,.16) !important;
+}
+
+textarea, input, select {
+    background: rgba(255,255,255,.66) !important;
+    border: 1px solid rgba(255,255,255,.9) !important;
+    border-radius: 16px !important;
+    color: var(--ink) !important;
+    box-shadow: inset 0 1px 4px rgba(40,60,90,.04);
+    transition: border-color .2s, box-shadow .2s;
+}
+
+textarea:focus, input:focus, select:focus {
+    outline: none;
+    border-color: rgba(65,119,190,.65) !important;
+    box-shadow: 0 0 0 4px rgba(75,130,200,.12) !important;
+}
+
+button, .btn, input[type="submit"] {
+    border-radius: 14px !important;
+    transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+}
+
+button:hover, .btn:hover, input[type="submit"]:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 9px 24px rgba(42,83,145,.2);
+}
+
+footer {
+    color: #718096;
+}
+
+::selection {
+    background: rgba(100,155,220,.25);
+}
+
+</style>
+<style>
+
+/* SAMP-Grammarian — editorial typography */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --font-brand: 'Cormorant Garamond', Georgia, serif;
+    --font-heading: 'Manrope', sans-serif;
+    --font-body: 'Inter', sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    letter-spacing: -0.015em;
+    line-height: 1.65;
+    color: #24364b;
+}
+
+.navbar {
+    font-family: var(--font-heading);
+}
+
+.navbar .logo span {
+    font-family: var(--font-brand);
+    font-size: clamp(25px, 3vw, 35px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    color: #203b5d;
+}
+
+h1, h2, h3, h4, .section-title {
+    font-family: var(--font-heading);
+    color: #203650;
+    letter-spacing: -0.045em;
+    line-height: 1.18;
+}
+
+h1 {
+    font-size: clamp(34px, 4.5vw, 54px);
+    font-weight: 800;
+}
+
+h2 {
+    font-size: clamp(25px, 3vw, 34px);
+    font-weight: 700;
+}
+
+h3, h4 {
+    font-weight: 700;
+}
+
+p, label, small, li, .nav-label {
+    font-family: var(--font-body);
+}
+
+p {
+    line-height: 1.75;
+    color: #607087;
+}
+
+button, .btn, input[type="submit"] {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+textarea, input, select {
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+textarea::placeholder, input::placeholder {
+    color: #91a0b2;
+}
+
+.nav-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: #71839a;
+}
+
+footer {
+    font-family: var(--font-body);
+    font-size: 12px;
+    letter-spacing: .025em;
+}
+
+</style>
+<style>
+
+/* ==========================================
+   SAMP-GRAMMARIAN — LIBRARY LIQUID GLASS
+   Appearance only. Existing app functionality
+   and HTML structure remain untouched.
+========================================== */
+
+:root {
+    --glass-surface: rgba(235, 242, 250, 0.13);
+    --glass-surface-strong: rgba(235, 242, 250, 0.20);
+    --glass-border: rgba(255, 255, 255, 0.32);
+    --glass-text: #ffffff;
+    --glass-muted: rgba(255,255,255,.78);
+    --glass-shadow: 0 18px 55px rgba(0,0,0,.20);
+}
+
+/* Library photograph */
+html {
+    min-height: 100%;
+    background: #17202a;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        linear-gradient(
+            110deg,
+            rgba(9,18,29,.66),
+            rgba(12,22,34,.39) 55%,
+            rgba(8,15,25,.58)
+        ),
+        url("https://images.unsplash.com/photo-1673364631923-c1f12fc40167?auto=format&fit=crop&w=3000&q=85")
+        center center / cover fixed no-repeat !important;
+    color: var(--glass-text) !important;
+    font-family: "Inter", "Avenir Next", sans-serif;
+}
+
+/* Keep content above the background */
+body > * {
+    position: relative;
+}
+
+/* Navbar */
+.navbar {
+    background: rgba(255,255,255,.12) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 22px !important;
+    backdrop-filter: blur(28px) saturate(170%);
+    -webkit-backdrop-filter: blur(28px) saturate(170%);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Brand */
+.navbar .logo span {
+    color: #fff !important;
+    text-shadow: 0 2px 18px rgba(0,0,0,.25);
+}
+
+.nav-label {
+    color: rgba(255,255,255,.78) !important;
+}
+
+/* Common glass surfaces */
+.card,
+.panel,
+.feature,
+.upload-box,
+.editor-container,
+.result,
+.result-box,
+.tool-card,
+.content-card,
+section,
+main .container > div {
+    background: var(--glass-surface) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 22px !important;
+    backdrop-filter: blur(24px) saturate(165%);
+    -webkit-backdrop-filter: blur(24px) saturate(165%);
+    box-shadow: var(--glass-shadow);
+}
+
+/* Text hierarchy */
+h1, h2, h3, h4,
+.section-title {
+    color: #fff !important;
+    text-shadow: 0 2px 18px rgba(0,0,0,.24);
+}
+
+p, label, li, small {
+    color: var(--glass-muted);
+}
+
+/* Editor and form fields */
+textarea,
+input:not([type="submit"]):not([type="file"]),
+select {
+    color: #fff !important;
+    background: rgba(255,255,255,.12) !important;
+    border: 1px solid rgba(255,255,255,.32) !important;
+    border-radius: 16px !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+textarea::placeholder,
+input::placeholder {
+    color: rgba(255,255,255,.62) !important;
+}
+
+textarea:focus,
+input:focus,
+select:focus {
+    outline: none;
+    border-color: rgba(255,255,255,.78) !important;
+    box-shadow: 0 0 0 4px rgba(255,255,255,.12),
+                0 8px 30px rgba(0,0,0,.12) !important;
+}
+
+/* Buttons */
+button,
+.btn,
+input[type="submit"] {
+    border: 1px solid rgba(255,255,255,.38) !important;
+    border-radius: 14px !important;
+    transition: all .25s ease;
+}
+
+button:hover,
+.btn:hover,
+input[type="submit"]:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(0,0,0,.22);
+}
+
+/* Links */
+a {
+    transition: opacity .2s ease;
+}
+
+a:hover {
+    opacity: .82;
+}
+
+/* Footer */
+footer {
+    color: rgba(255,255,255,.72) !important;
+}
+
+/* Selection */
+::selection {
+    background: rgba(190,220,255,.4);
+    color: #fff;
+}
+
+/* Mobile background behavior */
+@media (max-width: 768px) {
+    body {
+        background-attachment: scroll !important;
+    }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+    }
+}
+
+</style>
+<style>
+
+/* CLEAR LIQUID GLASS — VISUAL OVERRIDE ONLY */
+
+:root {
+    --glass-surface: rgba(255,255,255,.075);
+    --glass-surface-strong: rgba(255,255,255,.13);
+    --glass-border: rgba(255,255,255,.48);
+    --glass-shadow: 0 12px 40px rgba(0,0,0,.16);
+}
+
+/* Clear, crisp glass panels */
+.navbar,
+.card,
+.panel,
+.feature,
+.upload-box,
+.editor-container,
+.result,
+.result-box,
+.tool-card,
+.content-card,
+section,
+main .container > div {
+    background: linear-gradient(
+        135deg,
+        rgba(255,255,255,.16),
+        rgba(255,255,255,.035) 55%,
+        rgba(255,255,255,.10)
+    ) !important;
+
+    border: 1px solid rgba(255,255,255,.48) !important;
+
+    backdrop-filter: blur(7px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(7px) saturate(180%) !important;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.35),
+        inset 0 -1px 0 rgba(255,255,255,.08),
+        0 12px 40px rgba(0,0,0,.16) !important;
+
+    position: relative;
+}
+
+/* Delicate reflective top edge */
+.card::before,
+.panel::before,
+.feature::before,
+.upload-box::before,
+.editor-container::before,
+.result::before,
+.result-box::before,
+.tool-card::before,
+.content-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.85),
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* Slightly clearer navbar */
+.navbar {
+    backdrop-filter: blur(10px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(10px) saturate(190%) !important;
+}
+
+/* Glassy controls without fog */
+textarea,
+input:not([type="submit"]):not([type="file"]),
+select {
+    background: rgba(255,255,255,.11) !important;
+    border: 1px solid rgba(255,255,255,.45) !important;
+    backdrop-filter: blur(3px) !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+    box-shadow:
+        inset 0 1px 3px rgba(255,255,255,.12),
+        0 3px 12px rgba(0,0,0,.06) !important;
+}
+
+/* More transparency on hover */
+.card:hover,
+.panel:hover,
+.feature:hover,
+.upload-box:hover,
+.tool-card:hover {
+    background-color: rgba(255,255,255,.15) !important;
+    border-color: rgba(255,255,255,.68) !important;
+    box-shadow: 0 18px 45px rgba(0,0,0,.20) !important;
+    transition: all .25s ease;
+}
+
+</style>
+<style>
+
+/* SAMP-GRAMMARIAN — HUMAN-CENTRED VISUAL HIERARCHY */
+
+/* Improve readability without changing fonts or wording */
+body {
+    line-height: 1.6;
+}
+
+/* Main headings: strongest visual priority */
+h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    line-height: 1.15;
+    font-weight: 750;
+    letter-spacing: -0.035em;
+    margin-bottom: 18px;
+    text-wrap: balance;
+}
+
+h2 {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    margin-bottom: 14px;
+}
+
+h3, h4 {
+    line-height: 1.35;
+    font-weight: 650;
+}
+
+/* Supporting descriptions */
+p {
+    line-height: 1.7;
+    max-width: 72ch;
+}
+
+/* Clear labels */
+label {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-weight: 650;
+    letter-spacing: .005em;
+}
+
+/* Make the writing area the visual centre */
+textarea {
+    min-height: 210px;
+    padding: 18px !important;
+    line-height: 1.8 !important;
+    font-size: 15px !important;
+    resize: vertical;
+}
+
+/* Comfortable controls */
+button,
+.btn,
+input[type="submit"] {
+    min-height: 44px;
+    padding: 11px 20px !important;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+/* Predictable focus feedback */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid rgba(255,255,255,.85) !important;
+    outline-offset: 3px;
+}
+
+/* Better spacing between content groups */
+.card, .panel, .feature, .tool-card, .content-card {
+    padding: clamp(18px, 2.5vw, 28px);
+}
+
+/* Make secondary information less dominant */
+small, .nav-label {
+    line-height: 1.5;
+}
+
+/* Consistent scanning on small screens */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.45rem;
+    }
+
+    textarea {
+        min-height: 180px;
+    }
+
+    button, .btn, input[type="submit"] {
+        min-height: 46px;
+    }
+}
+
+</style>
+<style>
+
+/* Cinematic scroll-responsive library background */
+body {
+    background-image: none !important;
+    position: relative;
+    isolation: isolate;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -8%;
+    z-index: -2;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(9,18,29,.66),
+            rgba(12,22,34,.39) 55%,
+            rgba(8,15,25,.58)
+        ),
+        url("https://images.unsplash.com/photo-1673364631923-c1f12fc40167?auto=format&fit=crop&w=3000&q=85")
+        center center / cover no-repeat;
+
+    transform: scale(var(--library-zoom, 1));
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        rgba(8,18,30,.06),
+        rgba(8,18,30,.12)
+    );
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        transform: scale(1) !important;
+        will-change: auto;
+    }
+}
+
+</style>
+
+<script>
+(() => {
+    'use strict';
+
+    const reducedMotion =
+        window.matchMedia &&
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reducedMotion) return;
+
+    let ticking = false;
+    let currentZoom = 1;
+    let targetZoom = 1;
+
+    function updateTarget() {
+        const maxScroll = Math.max(
+            1,
+            document.documentElement.scrollHeight - window.innerHeight
+        );
+
+        const progress = Math.min(
+            1,
+            Math.max(0, window.scrollY / maxScroll)
+        );
+
+        targetZoom = 1 + progress * 0.18;
+    }
+
+    function animate() {
+        currentZoom += (targetZoom - currentZoom) * 0.075;
+
+        if (Math.abs(targetZoom - currentZoom) < 0.0005) {
+            currentZoom = targetZoom;
+        }
+
+        document.body.style.setProperty(
+            '--library-zoom',
+            currentZoom.toFixed(4)
+        );
+
+        ticking = false;
+
+        if (Math.abs(targetZoom - currentZoom) >= 0.0005) {
+            requestAnimationFrame(animate);
+            ticking = true;
+        }
+    }
+
+    function onScroll() {
+        updateTarget();
+
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(animate);
+        }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    updateTarget();
+    onScroll();
+})();
+</script>
+
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">
+        <img src="{{ url_for('static', filename='images/sainik.jpg') }}"
+             alt="Sainik Awasiya Mahavidyalaya Logo"
+             class="school-logo">
+        <span>SAMP-Grammarian</span>
+    </div>
+    <div class="nav-label">Your English writing assistant</div>
+</header>
+
+<main>
+
+    <section class="hero">
+        <span class="tag">✦ YOUR SMART WRITING SPACE</span>
+        <h1>Write better. <span style="color:#6860df">Every day.</span></h1>
+        <p>Make your words clearer, stronger and more confident.</p>
+    </section>
+
+    <section class="workspace">
+
+        <div>
+            <div class="card">
+                <h2>✍️ Check your writing</h2>
+                <p class="description">Paste your text below and let CorrectLy check it.</p>
+
+                <form action="/text" method="POST">
+                    <textarea name="textupload"
+                    placeholder="Start writing or paste your text here..."></textarea>
+                    <button class="primary-btn" type="submit">
+                        ✨ Check my grammar
+                    </button>
+                </form>
+            </div>
+
+            <div class="card upload-card">
+                <div class="upload-icon">📄</div>
+                <h2>Check a Word document</h2>
+                <p class="description">Upload your .docx document for checking.</p>
+
+                <form action="/file" method="POST" enctype="multipart/form-data">
+                    <input type="file" name="file" accept=".docx" required>
+                    <button class="primary-btn" type="submit">
+                        Check document →
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <aside class="card">
+            <h2>Writing tools</h2>
+            <p class="description">Your writing essentials, all in one place.</p>
+
+            <div class="feature">
+                <div class="feature-icon">✓</div>
+                <div><strong>Grammar checking</strong><small>Find grammar mistakes</small></div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">Aa</div>
+                <div><strong>Spelling & punctuation</strong><small>Improve writing accuracy</small></div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">📑</div>
+                <div><strong>Document checking</strong><small>Check Word documents</small></div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">💡</div>
+                <div><strong>Writing suggestions</strong><small>Understand detected errors</small></div>
+            </div>
+
+            <p class="privacy">
+                Your submitted text is processed using the LanguageTool service.
+            </p>
+        </aside>
+
+    </section>
+
+    {% if message %}
+        <div class="message">{{ message }}</div>
+    {% endif %}
+
+    {% if correct is defined %}
+    <section class="card results">
+        <h2>✨ Your writing results</h2>
+        <p class="description">Review your corrected text and suggestions.</p>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+            <h3 style="margin:0;">Corrected text</h3>
+            <button class="download" id="copyCorrectedButton" type="button"
+                onclick="copyCorrectedText()"
+                style="margin-top:0; cursor:pointer; font-family:inherit;">
+                Copy text
+            </button>
+        </div>
+
+        <div class="result" id="correctedText">{{ correct }}</div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:15px;">
+            {% if download %}
+                <a class="download" href="/download" style="margin-top:0;">↓ Download corrected Word document</a>
+            {% endif %}
+            <button class="download" type="button" onclick="downloadCorrectedText()"
+                style="margin-top:0; cursor:pointer; font-family:inherit;">
+                ↓ Download TXT
+            </button>
+        </div>
+
+        <h3>Original text</h3>
+        <div class="result">{{ wrong }}</div>
+
+        <h3>Detected errors and explanations</h3>
+
+        {% if errors %}
+            {% for error in errors %}
+                <div class="error {% if error.rule == 'POSSIBLE_LIST_COMMA_WARNING' %}list-warning-glow{% endif %}">
+                    <strong>{{ error.original }}</strong>
+                    → <strong style="color:#16a879">{{ error.suggestion }}</strong>
+                    <p{% if error.rule == 'POSSIBLE_LIST_COMMA_WARNING' %} style="color: #ff8585 !important; font-weight: 600; text-shadow: 0 0 2px rgba(255, 100, 100, 0.25);"{% endif %}>{{ error.message }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p style="color:#16a879">✓ No errors detected. Great work!</p>
+        {% endif %}
+
+        <p><strong>Total issues found:</strong> {{ errors|length }}</p>
+    </section>
+    {% endif %}
+
+</main>
+
+<footer>
+    © 2026 Sainik Awasiya Mahavidyalaya. All rights reserved.
+</footer>
+
+
+<script>
+function copyCorrectedText() {
+    const text = document.getElementById("correctedText").innerText;
+    const button = document.getElementById("copyCorrectedButton");
+
+    navigator.clipboard.writeText(text).then(() => {
+        button.textContent = "Copied!";
+        setTimeout(() => button.textContent = "Copy text", 1800);
+    }).catch(() => {
+        button.textContent = "Copy failed";
+    });
+}
+
+function downloadCorrectedText() {
+    const text = document.getElementById("correctedText").innerText;
+    const blob = new Blob([text], {type: "text/plain;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "SAMP-Grammarian_Corrected.txt";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+}
+</script>
+\n</body>
+</html>

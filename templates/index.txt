@@ -1,0 +1,27 @@
+CorrectLy
+Your English grammar and writing assistant
+Check your text
+
+Check Grammar
+Check a Word document
+
+Check Document
+Text submitted for checking is processed by the online LanguageTool service.
+{% if message %}
+{{ message }}
+{% endif %} {% if correct is defined %}
+
+Corrected text
+{{ correct }}
+{% if download %} Download corrected Word document {% endif %}
+Original text
+{{ wrong }}
+Detected errors and explanations
+{% if errors %} {% for error in errors %}
+{{ error.original }} → {{ error.suggestion }}
+{{ error.message }}
+{% endfor %} {% else %}
+No errors detected. Great work!
+{% endif %}
+Total issues found: {{ errors|length }}
+{% endif %}

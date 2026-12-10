@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+
+# Virtual environments
+venv/
+venv310/
+.env
+.env.*
+
+# Backups
+backup/
+
+# macOS
+.DS_Store
+
+# Temporary files
+*.log

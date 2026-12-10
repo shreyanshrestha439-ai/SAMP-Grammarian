@@ -1,0 +1,136 @@
+
+/* CorrectLy — Modern Light SaaS Design */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --primary: #5265e8;
+    --primary-dark: #4052ce;
+    --background: #f5f7fc;
+    --surface: #ffffff;
+    --text: #18213b;
+    --muted: #8791a8;
+    --border: #e8ebf3;
+    --success: #16a879;
+    --radius: 16px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--text);
+    font-weight: 700;
+}
+
+h1 {
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+p {
+    color: var(--muted);
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+button, input, textarea {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.96);
+}
+
+input, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+}
+
+textarea {
+    min-height: 220px;
+    resize: vertical;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(82, 101, 232, 0.10);
+}
+
+button, input[type="submit"] {
+    background: linear-gradient(135deg, #5265e8, #8058e9);
+    color: white;
+    border: none;
+    border-radius: 11px;
+    padding: 13px 22px;
+    font-weight: 600;
+}
+
+form {
+    margin-bottom: 22px;
+}
+
+.card, .container, .result, .editor {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    box-shadow: 0 5px 25px rgba(30, 45, 90, 0.04);
+}
+
+.container {
+    width: min(1100px, 92%);
+    margin: 45px auto;
+}
+
+.error, .errors {
+    color: #d94b61;
+}
+
+.success {
+    color: var(--success);
+}
+
+.result {
+    margin-top: 25px;
+}
+
+@media (max-width: 650px) {
+    .container {
+        width: 94%;
+        margin: 20px auto;
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    .card, .result, .editor {
+        padding: 17px;
+    }
+}
