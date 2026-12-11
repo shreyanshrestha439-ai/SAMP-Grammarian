@@ -695,6 +695,7 @@ def modify(text):
         if (
             match.rule_id == "MORFOLOGIK_RULE_EN_US"
             and original[:1].isupper()
+            and not original.isupper()
         ):
             continue
 
@@ -704,7 +705,7 @@ def modify(text):
         ):
             continue
 
-        replacement = suggestions[0]
+        replacement = preserve_case(original, suggestions[0])
 
         corrections.append((start, end, replacement))
 
