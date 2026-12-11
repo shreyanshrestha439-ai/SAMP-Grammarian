@@ -1116,25 +1116,39 @@ body::after {
     grid-template-columns: repeat(3,minmax(0,1fr));
     gap: 12px;
 }
+.grammar-topic-hint { margin: -7px 0 14px !important; color: rgba(255,255,255,.75) !important; font-size: 12px !important; }
 .grammar-topic {
     min-height: 94px;
-    padding: 15px;
+    padding: 0;
     border-radius: 13px;
     border: 1px solid rgba(255,255,255,.35);
     background: rgba(255,255,255,.10);
+    transition: background .2s ease, border-color .2s ease, transform .2s ease;
 }
+.grammar-topic:hover, .grammar-topic[open] {
+    background: rgba(255,255,255,.17);
+    border-color: rgba(230,189,140,.8);
+    transform: translateY(-2px);
+}
+.grammar-topic summary { position: relative; cursor: pointer; list-style: none; padding: 15px 38px 15px 15px; }
+.grammar-topic summary::-webkit-details-marker { display: none; }
+.grammar-topic summary::after { content: '+'; position: absolute; right: 15px; top: 13px; color: #e6bd8c; font-size: 22px; line-height: 1; }
+.grammar-topic[open] summary::after { content: '−'; }
 .grammar-topic strong {
     display: block;
     color: #fff;
     font-size: 13px;
     margin-bottom: 7px;
 }
-.grammar-topic span {
+.grammar-topic summary span {
     display: block;
     color: rgba(255,255,255,.78);
     font-size: 12px;
     line-height: 1.5;
 }
+.grammar-topic-detail { padding: 0 15px 15px; border-top: 1px solid rgba(255,255,255,.18); }
+.grammar-topic-detail p { color: rgba(255,255,255,.84) !important; font-size: 12px; line-height: 1.6; margin: 11px 0 0; }
+.grammar-topic-detail .grammar-example { padding: 9px 10px; border-radius: 8px; background: rgba(0,0,0,.18); color: #f2d5ae !important; }
 @media(max-width:700px) {
     .grammar-topic-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
@@ -1234,13 +1248,14 @@ body::after {
         <div class="grammar-topic-intro">
             <h3>Explore the main grammar areas</h3>
             <p>Use these topic guides as a quick starting point before reading the full textbook.</p>
+            <p class="grammar-topic-hint">Select any topic to reveal a simple explanation and example.</p>
             <div class="grammar-topic-grid">
-                <div class="grammar-topic"><strong>01 · Parts of Speech</strong><span>Nouns, pronouns, verbs, adjectives and adverbs.</span></div>
-                <div class="grammar-topic"><strong>02 · Sentence Structure</strong><span>Subjects, predicates, phrases and clauses.</span></div>
-                <div class="grammar-topic"><strong>03 · Tenses</strong><span>Present, past and future forms of verbs.</span></div>
-                <div class="grammar-topic"><strong>04 · Subject–Verb Agreement</strong><span>Making subjects and verbs agree correctly.</span></div>
-                <div class="grammar-topic"><strong>05 · Punctuation</strong><span>Commas, full stops, apostrophes and quotation marks.</span></div>
-                <div class="grammar-topic"><strong>06 · Common Grammar Errors</strong><span>Run-on sentences, fragments and misplaced modifiers.</span></div>
+                <details class="grammar-topic"><summary><strong>01 · Parts of Speech</strong><span>Nouns, pronouns, verbs, adjectives and adverbs.</span></summary><div class="grammar-topic-detail"><p>Words are grouped by the jobs they do in a sentence. A noun names a person, place or thing; a verb shows an action or state.</p><p class="grammar-example"><b>Example:</b> The <u>young</u> student <u>reads</u> a book.</p></div></details>
+                <details class="grammar-topic"><summary><strong>02 · Sentence Structure</strong><span>Subjects, predicates, phrases and clauses.</span></summary><div class="grammar-topic-detail"><p>A sentence usually has a subject (who or what it is about) and a predicate (what the subject does or is).</p><p class="grammar-example"><b>Example:</b> <u>The students</u> (subject) <u>are studying English</u> (predicate).</p></div></details>
+                <details class="grammar-topic"><summary><strong>03 · Tenses</strong><span>Present, past and future forms of verbs.</span></summary><div class="grammar-topic-detail"><p>Tense tells when an action happens. The simple forms describe habits, completed past actions and future events.</p><p class="grammar-example"><b>Example:</b> I <u>study</u> today. I <u>studied</u> yesterday. I <u>will study</u> tomorrow.</p></div></details>
+                <details class="grammar-topic"><summary><strong>04 · Subject–Verb Agreement</strong><span>Making subjects and verbs agree correctly.</span></summary><div class="grammar-topic-detail"><p>The verb must match its subject in number. Singular subjects usually take singular verbs; plural subjects take plural verbs.</p><p class="grammar-example"><b>Example:</b> She <u>plays</u> football. They <u>play</u> football.</p></div></details>
+                <details class="grammar-topic"><summary><strong>05 · Punctuation</strong><span>Commas, full stops, apostrophes and quotation marks.</span></summary><div class="grammar-topic-detail"><p>Punctuation marks organise writing and help readers understand where ideas begin, end and connect.</p><p class="grammar-example"><b>Example:</b> “Good morning, everyone,” said the teacher.</p></div></details>
+                <details class="grammar-topic"><summary><strong>06 · Common Grammar Errors</strong><span>Run-on sentences, fragments and misplaced modifiers.</span></summary><div class="grammar-topic-detail"><p>A complete sentence needs a complete thought. Avoid joining independent sentences without suitable punctuation or a joining word.</p><p class="grammar-example"><b>Example:</b> Incorrect: I was tired, I went to bed. Correct: I was tired, so I went to bed.</p></div></details>
             </div>
         </div>
         <div class="grammar-book-cover" role="img" aria-label="Decorative cover for the English Grammar learning reference">
