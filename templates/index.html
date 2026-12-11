@@ -1026,19 +1026,69 @@ body::after {
     color: #fff !important;
 }
 .grammar-library h2, .grammar-library p { color: #fff !important; }
-.grammar-library .grammar-book-frame {
-    display: block !important;
-    width: 100% !important;
-    height: 78vh !important;
-    min-height: 620px !important;
-    background: #fff !important;
+.grammar-book-cover {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 390px;
+    margin: 26px 0 18px;
+    padding: 26px 34px 22px;
+    border-radius: 20px;
+    color: #f7f3e9;
+    background: linear-gradient(118deg, #102a43 0%, #17445a 54%, #b47b4c 145%);
+    border: 1px solid rgba(255,255,255,.34);
+    box-shadow: 0 18px 42px rgba(0,0,0,.22);
 }
-.grammar-library iframe {
-    display: block !important;
-    width: 100% !important;
-    height: 100% !important;
-    min-height: 620px !important;
-    background: #fff;
+.cover-topline, .cover-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: rgba(255,255,255,.72);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+.cover-main {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    align-items: center;
+    gap: 20px;
+    min-height: 285px;
+}
+.cover-copy { position: relative; z-index: 2; max-width: 520px; }
+.cover-kicker { color: #e6bd8c; font-size: 10px; font-weight: 700; letter-spacing: .18em; }
+.cover-copy h3 {
+    margin: 13px 0 10px;
+    color: #fff9ed !important;
+    font-family: Georgia, serif !important;
+    font-size: clamp(36px, 5vw, 62px) !important;
+    line-height: .92 !important;
+    letter-spacing: .025em !important;
+}
+.cover-copy h3 em { color: #e6bd8c; font-style: normal; }
+.cover-copy p { max-width: 390px; margin: 0 0 15px; color: rgba(255,255,255,.83) !important; font-size: 14px; }
+.cover-author { color: #f0d7b6; font-family: Georgia,serif; font-size: 13px; font-style: italic; }
+.cover-art { position: relative; min-height: 250px; display: grid; place-items: center; }
+.cover-letter {
+    position: relative; z-index: 2; color: rgba(246,224,190,.94);
+    font-family: Georgia,serif; font-size: clamp(90px, 14vw, 160px);
+    font-weight: 700; letter-spacing: -.1em; text-shadow: 0 12px 30px rgba(0,0,0,.25);
+}
+.cover-orbit { position: absolute; width: 225px; height: 225px; border: 1px solid rgba(239,207,165,.5); border-radius: 50%; transform: rotate(-28deg) scaleY(.55); }
+.orbit-two { width: 280px; height: 280px; transform: rotate(48deg) scaleY(.48); border-color: rgba(255,255,255,.22); }
+.cover-word { position: absolute; color: rgba(255,255,255,.75); font-size: 9px; font-weight: 700; letter-spacing: .2em; }
+.word-one { top: 12%; right: 7%; }
+.word-two { bottom: 15%; left: 0; }
+.word-three { bottom: 7%; right: 8%; color: #e6bd8c; }
+.cover-bottom { padding-top: 15px; border-top: 1px solid rgba(255,255,255,.22); }
+@media(max-width:620px) {
+    .grammar-book-cover { padding: 20px; min-height: 0; }
+    .cover-main { grid-template-columns: 1fr; gap: 0; padding: 25px 0 12px; }
+    .cover-art { min-height: 150px; }
+    .cover-letter { font-size: 100px; }
+    .cover-orbit { width: 180px; height: 180px; }
+    .orbit-two { width: 220px; height: 220px; }
+    .cover-bottom { font-size: 8px; letter-spacing: .08em; }
 }
 </style>
 
@@ -1193,13 +1243,25 @@ body::after {
                 <div class="grammar-topic"><strong>06 · Common Grammar Errors</strong><span>Run-on sentences, fragments and misplaced modifiers.</span></div>
             </div>
         </div>
-        <div class="grammar-book-frame" style="width:100%;height:min(78vh,900px);min-height:620px;overflow:hidden;border-radius:14px;border:1px solid rgba(255,255,255,.35);">
-            <iframe
-                style="width:100%;height:100%;border:0;"
-                src="https://docs.google.com/gview?embedded=1&url=https%3A%2F%2Fs3.amazonaws.com%2Ffiles.commons.gc.cuny.edu%2Fwp-content%2Fblogs.dir%2F39475%2Ffiles%2F2025%2F06%2FBrehes-Grammar-Anatomy.pdf"
-                title="Brehe's Grammar Anatomy — English grammar textbook"
-                loading="lazy">
-            </iframe>
+        <div class="grammar-book-cover" role="img" aria-label="Decorative cover for the English Grammar learning reference">
+            <div class="cover-topline"><span>SAMP-GRAMMARIAN</span><span>LEARNING LIBRARY · 01</span></div>
+            <div class="cover-main">
+                <div class="cover-copy">
+                    <span class="cover-kicker">A PRACTICAL GUIDE TO BETTER WRITING</span>
+                    <h3>ENGLISH<br>GRAMMAR<br><em>ANATOMY</em></h3>
+                    <p>Understand the rules. Explore the patterns. Express your ideas with confidence.</p>
+                    <span class="cover-author">A learning reference by Steven Brehe</span>
+                </div>
+                <div class="cover-art" aria-hidden="true">
+                    <div class="cover-orbit orbit-one"></div>
+                    <div class="cover-orbit orbit-two"></div>
+                    <div class="cover-letter">Aa</div>
+                    <div class="cover-word word-one">WORDS</div>
+                    <div class="cover-word word-two">SENTENCES</div>
+                    <div class="cover-word word-three">MEANING</div>
+                </div>
+            </div>
+            <div class="cover-bottom"><span>READ · LEARN · WRITE</span><span>YOUR NEXT CHAPTER STARTS HERE</span></div>
         </div>
         <a class="download" href="https://s3.amazonaws.com/files.commons.gc.cuny.edu/wp-content/blogs.dir/39475/files/2025/06/Brehes-Grammar-Anatomy.pdf" target="_blank" rel="noopener noreferrer">Open / download the full rulebook ↗</a>
         <p class="privacy">Resource: <strong>Brehe’s Grammar Anatomy</strong> by Steven Brehe, University of North Georgia. Shared under the Creative Commons Attribution-ShareAlike 4.0 (CC BY-SA 4.0) licence. Provided as an external learning resource; SAMP-Grammarian is not the book’s publisher.</p>
