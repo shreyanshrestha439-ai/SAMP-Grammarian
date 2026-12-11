@@ -1042,6 +1042,57 @@ body::after {
 }
 </style>
 
+
+<style>
+.grammar-topic-intro {
+    margin: 22px 0 26px;
+    padding: 22px;
+    border: 1px solid rgba(255,255,255,.38);
+    border-radius: 18px;
+    background: rgba(12,25,40,.42);
+}
+.grammar-topic-intro h3 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 18px;
+}
+.grammar-topic-intro > p {
+    margin: 0 0 16px;
+    color: rgba(255,255,255,.82);
+    font-size: 13px;
+}
+.grammar-topic-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+}
+.grammar-topic {
+    min-height: 94px;
+    padding: 15px;
+    border-radius: 13px;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(255,255,255,.10);
+}
+.grammar-topic strong {
+    display: block;
+    color: #fff;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+.grammar-topic span {
+    display: block;
+    color: rgba(255,255,255,.78);
+    font-size: 12px;
+    line-height: 1.5;
+}
+@media(max-width:700px) {
+    .grammar-topic-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:430px) {
+    .grammar-topic-grid { grid-template-columns: 1fr; }
+}
+</style>
+
 </head>
 
 <body>
@@ -1130,10 +1181,22 @@ body::after {
     <section class="card grammar-library" id="grammar-rulebook">
         <h2>📘 English Grammar Rulebook</h2>
         <p class="description">Browse grammar topics and rules with explanations, examples and practice exercises. Use the book below as a learning reference.</p>
+        <div class="grammar-topic-intro">
+            <h3>Explore the main grammar areas</h3>
+            <p>Use these topic guides as a quick starting point before reading the full textbook.</p>
+            <div class="grammar-topic-grid">
+                <div class="grammar-topic"><strong>01 · Parts of Speech</strong><span>Nouns, pronouns, verbs, adjectives and adverbs.</span></div>
+                <div class="grammar-topic"><strong>02 · Sentence Structure</strong><span>Subjects, predicates, phrases and clauses.</span></div>
+                <div class="grammar-topic"><strong>03 · Tenses</strong><span>Present, past and future forms of verbs.</span></div>
+                <div class="grammar-topic"><strong>04 · Subject–Verb Agreement</strong><span>Making subjects and verbs agree correctly.</span></div>
+                <div class="grammar-topic"><strong>05 · Punctuation</strong><span>Commas, full stops, apostrophes and quotation marks.</span></div>
+                <div class="grammar-topic"><strong>06 · Common Grammar Errors</strong><span>Run-on sentences, fragments and misplaced modifiers.</span></div>
+            </div>
+        </div>
         <div class="grammar-book-frame" style="width:100%;height:min(78vh,900px);min-height:620px;overflow:hidden;border-radius:14px;border:1px solid rgba(255,255,255,.35);">
             <iframe
                 style="width:100%;height:100%;border:0;"
-                src="https://docs.google.com/gview?embedded=1&url=https%3A%2F%2Fcdn2.repo.bccws.ca%2Fresources%2Fcourse-packs%2F7%2F98%2FBrehes_Grammar_Anatomy_09f55a531f.pdf"
+                src="https://docs.google.com/gview?embedded=1&url=https%3A%2F%2Fs3.amazonaws.com%2Ffiles.commons.gc.cuny.edu%2Fwp-content%2Fblogs.dir%2F39475%2Ffiles%2F2025%2F06%2FBrehes-Grammar-Anatomy.pdf"
                 title="Brehe's Grammar Anatomy — English grammar textbook"
                 loading="lazy">
             </iframe>
